@@ -1,8 +1,8 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'http://localhost:8080/api/auth';
+const API_BASE_URL = 'http://localhost:8080/api';
 
-const apiClient = axios.create({
+export const apiClient = axios.create({
   baseURL: API_BASE_URL,
   withCredentials: true,
   headers: {
@@ -22,6 +22,20 @@ apiClient.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
+// Intercept 401 Unauthorized responses and redirect to login
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response && error.response.status === 401) {
+      localStorage.removeItem('authToken');
+      if (window.location.pathname !== '/login') {
+        window.location.href = '/login';
+      }
+    }
+    return Promise.reject(error);
+  }
+);
+
 // ─────────────────────────────── AUTH API ─────────────────────────────────
 
 export const authService = {
@@ -29,15 +43,23 @@ export const authService = {
    * Register a new user account.
    */
   signup: async (data) => {
-    const response = await apiClient.post('/signup', data);
+    const response = await apiClient.post('/auth/signup', data);
     return response.data;
   },
 
   /**
-   * Log in with email and password.
+   * Log in with email and password (Customer / User).
    */
   login: async (data) => {
-    const response = await apiClient.post('/login', data);
+    const response = await apiClient.post('/auth/login', data);
+    return response.data;
+  },
+
+  /**
+   * Log in to the Administrator Portal (Requires ROLE_ADMIN).
+   */
+  adminLogin: async (data) => {
+    const response = await apiClient.post('/auth/admin/login', data);
     return response.data;
   },
 
@@ -45,7 +67,7 @@ export const authService = {
    * Log out by revoking the current JWT.
    */
   logout: async () => {
-    const response = await apiClient.post('/logout');
+    const response = await apiClient.post('/auth/logout');
     return response.data;
   },
 
@@ -53,7 +75,15 @@ export const authService = {
    * Get the currently authenticated user's details.
    */
   getMe: async () => {
-    const response = await apiClient.get('/me');
+    const response = await apiClient.get('/auth/me');
+    return response.data;
+  },
+
+  /**
+   * Update authenticated user's profile and saved delivery address.
+   */
+  updateProfile: async (data) => {
+    const response = await apiClient.put('/auth/profile', data);
     return response.data;
   },
 
@@ -61,7 +91,7 @@ export const authService = {
    * Request a password-reset OTP for the given email.
    */
   forgotPassword: async (email) => {
-    const response = await apiClient.post('/forgot-password', { email });
+    const response = await apiClient.post('/auth/forgot-password', { email });
     return response.data;
   },
 
@@ -69,7 +99,7 @@ export const authService = {
    * Verify the OTP sent to the user's email.
    */
   verifyOtp: async (email, otp) => {
-    const response = await apiClient.post('/verify-otp', { email, otp });
+    const response = await apiClient.post('/auth/verify-otp', { email, otp });
     return response.data;
   },
 
@@ -77,7 +107,7 @@ export const authService = {
    * Set a new password after OTP verification.
    */
   resetPassword: async (data) => {
-    const response = await apiClient.post('/reset-password', data);
+    const response = await apiClient.post('/auth/reset-password', data);
     return response.data;
   },
 };

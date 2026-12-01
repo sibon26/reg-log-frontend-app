@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { authService } from '../services/authService';
 import { useAuth } from '../context/AuthContext';
 import ForgotPasswordModal from '../components/ForgotPasswordModal';
+import ThemeToggle from '../components/ThemeToggle';
 
 const EyeIcon = ({ open }) => open
   ? <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -54,20 +55,75 @@ export default function Login() {
     setErrors(er => ({ ...er, [e.target.name]: '' }));
   };
 
+  const fillDemoUser = () => {
+    setForm({ email: 'user@playwonder.com', password: 'User@123' });
+    setErrors({});
+    toast.success('Pre-filled Demo Customer credentials!');
+  };
+
   return (
     <>
       <div className="auth-page">
+        <ThemeToggle floating />
         <div className="orb-extra" />
 
-        <div className="auth-card">
-          {/* Logo */}
-          <div className="auth-logo">
-            <div className="auth-logo-icon">🔐</div>
-            <span className="auth-logo-text">SecureAuth</span>
+        <div className="auth-card" style={{ maxWidth: '460px' }}>
+          {/* Navigation Switch Tabs */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            gap: '6px',
+            background: 'var(--bg-subtle)',
+            padding: '4px',
+            borderRadius: 'var(--radius-sm)',
+            marginBottom: '24px',
+            border: '1px solid var(--border-subtle)'
+          }}>
+            <button
+              type="button"
+              style={{
+                padding: '7px 12px',
+                border: 'none',
+                background: 'var(--bg-surface)',
+                color: 'var(--brand-navy)',
+                fontSize: '12.5px',
+                fontWeight: 700,
+                fontFamily: 'var(--font)',
+                cursor: 'default',
+                borderRadius: 'var(--radius-xs)',
+                boxShadow: '0 1px 2px rgba(15, 23, 42, 0.08)'
+              }}
+            >
+              🛍️ Customer Login
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/admin/login')}
+              style={{
+                padding: '7px 12px',
+                border: 'none',
+                background: 'transparent',
+                color: 'var(--text-secondary)',
+                fontSize: '12.5px',
+                fontWeight: 600,
+                fontFamily: 'var(--font)',
+                cursor: 'pointer',
+                borderRadius: 'var(--radius-xs)',
+                transition: 'var(--transition)'
+              }}
+            >
+              🛡️ Admin Portal
+            </button>
           </div>
 
-          <h1 className="auth-title">Welcome back</h1>
-          <p className="auth-subtitle">Sign in to your account to continue</p>
+          {/* Logo */}
+          <div className="auth-logo">
+            <div className="auth-logo-icon">🧸</div>
+            <span className="auth-logo-text">PlayWonder Toys</span>
+          </div>
+
+          <h1 className="auth-title">Customer Sign In</h1>
+          <p className="auth-subtitle">Sign in to your account to explore toys & checkout</p>
 
           <form className="auth-form" id="login-form" onSubmit={handleSubmit} noValidate>
             {/* Email */}
@@ -134,6 +190,25 @@ export default function Login() {
               disabled={loading}
             >
               {loading ? 'Signing in…' : 'Sign In →'}
+            </button>
+
+            <button
+              type="button"
+              onClick={fillDemoUser}
+              style={{
+                background: 'transparent',
+                border: '1px dashed var(--border-strong)',
+                borderRadius: 'var(--radius-sm)',
+                padding: '8px 12px',
+                fontSize: '12px',
+                fontWeight: 600,
+                color: 'var(--text-secondary)',
+                cursor: 'pointer',
+                fontFamily: 'var(--font)',
+                transition: 'var(--transition)'
+              }}
+            >
+              ⚡ Quick Fill Demo Customer Credentials
             </button>
           </form>
 

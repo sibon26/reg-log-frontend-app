@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { authService } from '../services/authService';
 import { useAuth } from '../context/AuthContext';
+import ThemeToggle from '../components/ThemeToggle';
 
 function getStrength(pwd) {
   let score = 0;
@@ -84,6 +85,7 @@ export default function Signup() {
 
   return (
     <div className="auth-page">
+      <ThemeToggle floating />
       <div className="orb-extra" />
 
       <div className="auth-card" style={{ maxWidth: 520 }}>

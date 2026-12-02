@@ -7,7 +7,12 @@
   min-height: 100vh;
   display: flex;
   background-color: var(--bg-primary);
+  background-image: var(--doodle-wallpaper);
+  background-repeat: repeat;
+  background-size: 320px 320px;
+  background-attachment: fixed;
   color: var(--text-primary);
+  transition: background-color 0.25s ease;
 }
 
 .admin-sidebar {

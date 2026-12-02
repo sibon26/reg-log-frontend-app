@@ -55,12 +55,6 @@ export default function Login() {
     setErrors(er => ({ ...er, [e.target.name]: '' }));
   };
 
-  const fillDemoUser = () => {
-    setForm({ email: 'user@playwonder.com', password: 'User@123' });
-    setErrors({});
-    toast.success('Pre-filled Demo Customer credentials!');
-  };
-
   return (
     <>
       <div className="auth-page">
@@ -147,18 +141,7 @@ export default function Login() {
 
             {/* Password */}
             <div className="form-group">
-              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center' }}>
-                <label htmlFor="login-password">Password</label>
-                <button
-                  type="button"
-                  className="auth-link"
-                  style={{ background:'none', border:'none', cursor:'pointer', fontSize:'12px', padding:0, fontWeight:600 }}
-                  onClick={() => setShowFP(true)}
-                  id="forgot-password-btn"
-                >
-                  Forgot password?
-                </button>
-              </div>
+              <label htmlFor="login-password">Password</label>
               <div className="input-wrapper">
                 <input
                   id="login-password"
@@ -194,13 +177,14 @@ export default function Login() {
 
             <button
               type="button"
-              onClick={fillDemoUser}
+              id="forgot-password-btn"
+              onClick={() => setShowFP(true)}
               style={{
                 background: 'transparent',
                 border: '1px dashed var(--border-strong)',
                 borderRadius: 'var(--radius-sm)',
-                padding: '8px 12px',
-                fontSize: '12px',
+                padding: '9px 12px',
+                fontSize: '12.5px',
                 fontWeight: 600,
                 color: 'var(--text-secondary)',
                 cursor: 'pointer',
@@ -208,7 +192,7 @@ export default function Login() {
                 transition: 'var(--transition)'
               }}
             >
-              ⚡ Quick Fill Demo Customer Credentials
+              🔑 Forgot Password? Reset via OTP
             </button>
           </form>
 

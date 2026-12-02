@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { authService } from '../services/authService';
 import { useAuth } from '../context/AuthContext';
+import ForgotPasswordModal from '../components/ForgotPasswordModal';
 import ThemeToggle from '../components/ThemeToggle';
 
 const EyeIcon = ({ open }) => open
@@ -17,6 +18,7 @@ export default function AdminLogin() {
   const [errors, setErrors] = useState({});
   const [showPwd, setShowPwd] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [showFP, setShowFP] = useState(false);
 
   function validate() {
     const errs = {};
@@ -50,12 +52,6 @@ export default function AdminLogin() {
   const handleChange = (e) => {
     setForm(f => ({ ...f, [e.target.name]: e.target.value }));
     setErrors(er => ({ ...er, [e.target.name]: '' }));
-  };
-
-  const fillDemoAdmin = () => {
-    setForm({ email: 'admin@playwonder.com', password: 'Admin@123' });
-    setErrors({});
-    toast.success('Pre-filled Demo Admin credentials!');
   };
 
   return (
@@ -192,16 +188,16 @@ export default function AdminLogin() {
             {loading ? 'Authenticating Admin…' : 'Access Admin Console →'}
           </button>
 
-          {/* One-Click Demo Fill */}
+          {/* Forgot Password Trigger */}
           <button
             type="button"
-            onClick={fillDemoAdmin}
+            onClick={() => setShowFP(true)}
             style={{
               background: 'transparent',
               border: '1px dashed var(--border-strong)',
               borderRadius: 'var(--radius-sm)',
-              padding: '8px 12px',
-              fontSize: '12px',
+              padding: '9px 12px',
+              fontSize: '12.5px',
               fontWeight: 600,
               color: 'var(--text-secondary)',
               cursor: 'pointer',
@@ -209,7 +205,7 @@ export default function AdminLogin() {
               transition: 'var(--transition)'
             }}
           >
-            ⚡ Quick Fill Demo Admin Credentials
+            🔑 Forgot Password? Reset via OTP
           </button>
         </form>
 
@@ -222,6 +218,8 @@ export default function AdminLogin() {
           </span>
         </div>
       </div>
+
+      {showFP && <ForgotPasswordModal onClose={() => setShowFP(false)} />}
     </div>
   );
 }

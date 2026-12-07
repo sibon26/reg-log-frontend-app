@@ -3,6 +3,7 @@ import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import ThemeToggle from './ThemeToggle';
+import PlayWonderMark, { PlayWonderWordmark } from './PlayWonderLogo';
 import '../pages/Admin.css';
 
 const NAV_ITEMS = [
@@ -40,9 +41,9 @@ export default function AdminLayout() {
       {/* Left Sidebar */}
       <aside className={`admin-sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="admin-sidebar-brand">
-          <div className="admin-logo-badge">🛡️</div>
+          <PlayWonderMark size={38} />
           <div>
-            <div className="admin-brand-name">PlayWonder</div>
+            <div className="admin-brand-name"><PlayWonderWordmark /></div>
             <div className="admin-brand-sub">Admin Console</div>
           </div>
         </div>

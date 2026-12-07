@@ -5,6 +5,7 @@ import { authService } from '../services/authService';
 import { useAuth } from '../context/AuthContext';
 import ForgotPasswordModal from '../components/ForgotPasswordModal';
 import ThemeToggle from '../components/ThemeToggle';
+import PlayWonderMark, { PlayWonderWordmark } from '../components/PlayWonderLogo';
 
 const EyeIcon = ({ open }) => open
   ? <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -108,8 +109,8 @@ export default function AdminLogin() {
 
         {/* Logo */}
         <div className="auth-logo">
-          <div className="auth-logo-icon" style={{ background: 'var(--brand-admin-dark)' }}>🛡️</div>
-          <span className="auth-logo-text">PlayWonder Admin</span>
+          <PlayWonderMark size={42} />
+          <span className="auth-logo-text"><PlayWonderWordmark suffix="Admin" /></span>
         </div>
 
         <h1 className="auth-title">Administrator Console</h1>

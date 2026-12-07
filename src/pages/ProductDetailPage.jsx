@@ -8,6 +8,7 @@ import DemoCheckout from '../components/DemoCheckout';
 import ToyBoxDrawer from '../components/ToyBoxDrawer';
 import ThemeToggle from '../components/ThemeToggle';
 import StoreFooter from '../components/StoreFooter';
+import PlayWonderMark, { PlayWonderWordmark } from '../components/PlayWonderLogo';
 import './ToysHome.css';
 
 const formatINR = (val) => {
@@ -150,10 +151,10 @@ export default function ProductDetailPage() {
       {/* Navbar */}
       <header className="toys-nav">
         <div className="nav-brand-group" style={{ cursor: 'pointer' }} onClick={() => navigate('/home')}>
-          <span className="brand-icon-box">🧸</span>
+          <PlayWonderMark size={40} />
           <div>
-            <span className="brand-title-main">PLAYWONDER</span>
-            <span className="brand-title-sub">Premier Toy Store • India</span>
+            <span className="brand-title-main"><PlayWonderWordmark /></span>
+            <span className="brand-title-sub">Curated Toys • STEM • Joyful Play</span>
           </div>
         </div>
 

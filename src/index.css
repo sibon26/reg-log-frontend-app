@@ -195,6 +195,14 @@ body {
   color: var(--text-primary);
 }
 
+.brand-wonder-accent {
+  color: #EA580C;
+}
+
+[data-theme="dark"] .brand-wonder-accent {
+  color: #FBBF24;
+}
+
 .auth-title {
   font-size: 24px;
   font-weight: 700;

@@ -9,6 +9,7 @@ import ToyBoxDrawer from '../components/ToyBoxDrawer';
 import PaymentHistoryModal from '../components/PaymentHistoryModal';
 import ThemeToggle from '../components/ThemeToggle';
 import StoreFooter from '../components/StoreFooter';
+import PlayWonderMark, { PlayWonderWordmark } from '../components/PlayWonderLogo';
 import './ToysHome.css';
 
 // Currency Formatter for Indian Rupees
@@ -1053,10 +1054,10 @@ export default function Home() {
       {/* ── Top Navbar ── */}
       <header className="toys-nav">
         <div className="nav-brand-group">
-          <span className="brand-icon-box">🧸</span>
+          <PlayWonderMark size={40} />
           <div>
-            <span className="brand-title-main">PLAYWONDER</span>
-            <span className="brand-title-sub">Premier Toy Store • India</span>
+            <span className="brand-title-main"><PlayWonderWordmark /></span>
+            <span className="brand-title-sub">Curated Toys • STEM • Joyful Play</span>
           </div>
         </div>
 

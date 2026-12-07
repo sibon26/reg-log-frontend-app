@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { authService } from '../services/authService';
 import { useAuth } from '../context/AuthContext';
 import ThemeToggle from '../components/ThemeToggle';
+import PlayWonderMark, { PlayWonderWordmark } from '../components/PlayWonderLogo';
 
 function getStrength(pwd) {
   let score = 0;
@@ -91,8 +92,8 @@ export default function Signup() {
       <div className="auth-card" style={{ maxWidth: 520 }}>
         {/* Logo */}
         <div className="auth-logo">
-          <div className="auth-logo-icon">🔐</div>
-          <span className="auth-logo-text">SecureAuth</span>
+          <PlayWonderMark size={42} />
+          <span className="auth-logo-text"><PlayWonderWordmark suffix="Toys" /></span>
         </div>
 
         <h1 className="auth-title">Create your account</h1>

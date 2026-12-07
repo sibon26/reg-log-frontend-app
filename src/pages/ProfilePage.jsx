@@ -9,6 +9,7 @@ import ThemeToggle from '../components/ThemeToggle';
 import StoreFooter from '../components/StoreFooter';
 import ToyBoxDrawer from '../components/ToyBoxDrawer';
 import DemoCheckout from '../components/DemoCheckout';
+import PlayWonderMark, { PlayWonderWordmark } from '../components/PlayWonderLogo';
 import './ToysHome.css';
 
 const formatINR = (val) => {
@@ -86,9 +87,9 @@ export default function ProfilePage() {
     <div className="toys-page">
       <header className="toys-nav">
         <div className="nav-brand-group" style={{ cursor: 'pointer' }} onClick={() => navigate('/home')}>
-          <span className="brand-icon-box">🧸</span>
+          <PlayWonderMark size={40} />
           <div>
-            <span className="brand-title-main">PLAYWONDER</span>
+            <span className="brand-title-main"><PlayWonderWordmark /></span>
             <span className="brand-title-sub">My Profile &amp; Preferences</span>
           </div>
         </div>

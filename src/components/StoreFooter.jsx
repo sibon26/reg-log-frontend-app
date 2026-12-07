@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
+import PlayWonderMark, { PlayWonderWordmark } from './PlayWonderLogo';
 
 const SOCIAL_CHANNELS = [
   {
@@ -85,10 +86,10 @@ export default function StoreFooter() {
         {/* Column 1: Brand & Social Channels */}
         <div className="footer-col">
           <div className="footer-brand-row">
-            <span className="brand-icon-box">🧸</span>
+            <PlayWonderMark size={40} />
             <div>
-              <div className="footer-brand-title">PLAYWONDER</div>
-              <div className="footer-brand-sub">Premier Toy Wonderland • India</div>
+              <div className="footer-brand-title"><PlayWonderWordmark /></div>
+              <div className="footer-brand-sub">Curated Toys • STEM • Joyful Play</div>
             </div>
           </div>
 

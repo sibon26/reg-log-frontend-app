@@ -1,7 +1,7 @@
 import { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -23,6 +23,21 @@ const AdminCustomersPage = lazy(() => import('./pages/admin/AdminCustomersPage')
 const AdminCouponsPage = lazy(() => import('./pages/admin/AdminCouponsPage'));
 const AdminReviewsPage = lazy(() => import('./pages/admin/AdminReviewsPage'));
 const AdminPaymentsPage = lazy(() => import('./pages/admin/AdminPaymentsPage'));
+const ToyChatWidget = lazy(() => import('./components/ToyChatWidget'));
+
+function CustomerChatMount() {
+  const { isAuthenticated } = useAuth();
+  const { pathname } = useLocation();
+  if (!isAuthenticated) return null;
+  if (pathname.startsWith('/admin') || pathname === '/login' || pathname === '/signup' || pathname === '/') {
+    return null;
+  }
+  return (
+    <Suspense fallback={null}>
+      <ToyChatWidget />
+    </Suspense>
+  );
+}
 
 function AppRoutes() {
   const { isDark } = useTheme();
@@ -128,6 +143,7 @@ function AppRoutes() {
         <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
       </Suspense>
+      <CustomerChatMount />
       </CartProvider>
     </AuthProvider>
   );

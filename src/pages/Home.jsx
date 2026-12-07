@@ -556,8 +556,33 @@ export default function Home() {
     fetchFeatured();
     loadWishlistFromDb();
     loadAlertsFromDb();
+
+    const handleChatFilter = (ev) => {
+      const d = ev.detail || {};
+      if (d.category) setActiveCategory(d.category);
+      if (d.ageGroup) setActiveAgeGroup(d.ageGroup);
+      if (d.priceBracket) setActivePriceBracket(d.priceBracket);
+      if (typeof d.search === 'string') setSearchQuery(d.search);
+      if (d.sortBy) setSortBy(d.sortBy);
+      setWishlistOnly(false);
+      setTimeout(() => {
+        if (catalogSectionRef.current) {
+          catalogSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
+    };
+
+    const handleWishlistSync = () => {
+      loadWishlistFromDb();
+    };
+
+    window.addEventListener('playwonder-chat-filter', handleChatFilter);
+    window.addEventListener('playwonder-wishlist-sync', handleWishlistSync);
+
     return () => {
       isMounted = false;
+      window.removeEventListener('playwonder-chat-filter', handleChatFilter);
+      window.removeEventListener('playwonder-wishlist-sync', handleWishlistSync);
     };
   }, []);
 

@@ -148,4 +148,19 @@ export const toyService = {
     const response = await apiClient.post(`/stock-alerts/${toyId}/toggle`);
     return response.data;
   },
+
+  getChatStatus: async () => {
+    const response = await apiClient.get('/chat/status');
+    return response.data;
+  },
+
+  sendChatMessage: async (message, history = [], lastShownToyIds = [], customSpaceUrl = '') => {
+    const response = await apiClient.post('/chat', {
+      message,
+      history,
+      lastShownToyIds,
+      customSpaceUrl: customSpaceUrl || undefined,
+    });
+    return response.data;
+  },
 };
